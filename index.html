@@ -16,8 +16,20 @@
 }
 *{box-sizing:border-box;margin:0; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%; overscroll-behavior:none; overflow:hidden;}
-body{background:radial-gradient(120% 80% at 15% 0%,var(--bg2),transparent 60%),var(--bg); color:var(--ink); font:400 16px/1.6 var(--sans); user-select:none;}
+body{
+  background:radial-gradient(120% 80% at 15% 0%,var(--bg2),transparent 60%),var(--bg); 
+  color:var(--ink); font:400 16px/1.6 var(--sans); user-select:none; z-index: 0;
+}
 h1,h2,h3{font-family:var(--serif); font-weight:500; line-height:1.15;}
+
+/* Красивый фон с бликами (возвращен) */
+body::before{
+  content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:none;
+  background:radial-gradient(40% 35% at 25% 30%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),
+             radial-gradient(35% 35% at 80% 75%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);
+  filter:blur(30px); animation:dr 22s ease-in-out infinite alternate;
+}
+@keyframes dr{to{transform:translate(6%,-5%) scale(1.12)}}
 
 .top{position:fixed; z-index:20; left:0; right:0; top:0; display:flex; justify-content:space-between; align-items:center; padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 10px; pointer-events:none;}
 .top>*{pointer-events:auto;}
@@ -28,7 +40,7 @@ h1,h2,h3{font-family:var(--serif); font-weight:500; line-height:1.15;}
 #mus.off{opacity:.55; text-decoration:line-through;}
 body.hero #mus{color:#fff3e8; border-color:rgba(255,243,232,.4); background:rgba(255,243,232,.12);}
 
-.screen{position:fixed; inset:0; overflow-y:auto; display:flex; padding:calc(env(safe-area-inset-top,0px) + 70px) 22px calc(env(safe-area-inset-bottom,0px) + 36px); opacity:0; visibility:hidden; transition:opacity .8s ease, visibility .8s; z-index:1;}
+.screen{position:fixed; inset:0; overflow-y:auto; display:flex; padding:calc(env(safe-area-inset-top,0px) + 70px) 22px calc(env(safe-area-inset-bottom,0px) + 36px); opacity:0; visibility:hidden; transition:opacity .8s ease, visibility .8s; z-index:1; background: transparent;}
 .screen.on{opacity:1; visibility:visible;}
 .wrap{margin:auto; width:100%; max-width:520px; text-align:center;}
 .eb{font:italic 500 20px var(--serif); color:var(--soft); margin-bottom:6px;}
@@ -89,10 +101,20 @@ body.hero #hearts{opacity:1;}
 .c.dn .f{background:color-mix(in srgb,var(--gold) 28%,#fff6ee);}
 .mv{margin-top:16px; color:var(--soft); font-size:14px;}
 
-#puzzle-container {width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;}
-.piece {background-image: url('assets/puzzle.jpg'); background-size: 300% 300%; cursor: pointer; transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.1);}
-.piece:active {transform: scale(0.95);}
-.piece.correct {border: 2px solid var(--gold); opacity: 0.8; pointer-events: none;}
+/* Классический пазл (обмен местами) */
+#puzzle-container {
+  width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4; 
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: var(--line); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.piece {
+  background-image: url('assets/puzzle.jpg'); /* Если фото в корне, уберите assets/ */
+  background-size: 300% 300%; cursor: pointer;
+  transition: transform 0.2s, border 0.2s; border: 1px solid rgba(255,255,255,0.1);
+}
+.piece:active { transform: scale(0.95); }
+.piece.selected { border: 3px solid var(--gold); transform: scale(0.95); z-index: 10; }
+.piece.correct { border: 2px solid var(--gold); opacity: 0.8; pointer-events: none; }
 
 .env{position:relative; width:min(300px,78vw); height:196px; margin:50px auto 18px; cursor:pointer;}
 .env div{position:absolute;}
@@ -114,9 +136,6 @@ body.hero #hearts{opacity:1;}
 
 .bs{position:fixed; left:50%; top:45%; z-index:50; pointer-events:none; color:var(--gold); animation:bs 1.6s cubic-bezier(.2,.8,.4,1) forwards;}
 @keyframes bs{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(40deg); opacity:0;}}
-
-body::before{content:''; position:fixed; inset:-20%; z-index:0; pointer-events:none; background:radial-gradient(40% 35% at 25% 30%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%), radial-gradient(35% 35% at 80% 75%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%); filter:blur(30px); animation:dr 22s ease-in-out infinite alternate;}
-@keyframes dr{to{transform:translate(6%,-5%) scale(1.12)}}
 
 @media(prefers-reduced-motion:reduce){*, .on .hero-bg{animation-duration:.01s!important; transition-duration:.01s!important;}}
 </style>
@@ -172,7 +191,7 @@ body::before{content:''; position:fixed; inset:-20%; z-index:0; pointer-events:n
 <section class="screen" id="s4">
   <div class="wrap">
     <div class="eb">Станция 4. Собери нас</div><h2>Наша история</h2>
-    <p style="margin-bottom: 20px; color: var(--soft);">Нажимай на кусочки, чтобы они встали на свои места.</p>
+    <p style="margin-bottom: 20px; color: var(--soft);">Нажимай на кусочки, чтобы поменять их местами.</p>
     <div id="puzzle-container"></div>
     <div id="puzzle-msg" style="margin-top: 20px; font: italic 500 22px var(--serif); color: var(--acc); display: none;">У тебя получилось! Ты собрала нас ❤️</div>
     <button class="btn" id="puzzle-next" style="display: none;" onclick="go('s5')">К финалу</button>
@@ -255,49 +274,89 @@ const sy = ['🌹', '🥂', '💌', '❄️', '🚗', '✨'];
 let deck = [...sy, ...sy].sort(() => Math.random() - .5), op = [], lk = 0, fd = 0, mv = 0;
 deck.forEach(s => {const c = document.createElement('button');c.className = 'c';c.dataset.s = s;c.innerHTML = '<i class="b">♥</i><i class="f">' + s + '</i>';c.onclick = () => {if (lk || c.classList.contains('fl')) return;c.classList.add('fl');if (navigator.vibrate) navigator.vibrate(20);op.push(c);if (op.length < 2) return;$('#mv').textContent = 'Ходов: ' + (++mv);const [a, b] = op;if (a.dataset.s === b.dataset.s) {a.classList.add('dn');b.classList.add('dn');op = [];if (++fd === 6) setTimeout(() => {$('#gw').style.display = 'none';$('#k2').classList.add('show');burst();}, 800);} else {lk = 1;setTimeout(() => {a.classList.remove('fl');b.classList.remove('fl');op = [];lk = 0;}, 800);}};$('#grid').append(c);});
 
+// --- КЛАССИЧЕСКИЙ ПАЗЛ (ОБМЕН МЕСТАМИ) ---
 function initPuzzle() {
   const container = $('#puzzle-container');
   container.innerHTML = '';
-  const totalPieces = 9;
-  let currentPieceIndex = 0;
-
-  for (let i = 0; i < totalPieces; i++) {
+  let pieces = [];
+  
+  for (let i = 0; i < 9; i++) {
     const p = document.createElement('div');
     p.className = 'piece';
     const row = Math.floor(i / 3);
     const col = i % 3;
     p.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-    p.dataset.correctIndex = i;
-    p.style.opacity = '0'; 
-    p.style.pointerEvents = 'none';
-    
-    p.onclick = () => {
-      if (p.classList.contains('correct')) return;
-      if (p.dataset.correctIndex == currentPieceIndex) {
-        p.style.opacity = '1';
-        p.classList.add('correct');
-        currentPieceIndex++;
-        
-        const allPieces = $$('.piece');
-        allPieces.forEach(piece => {
-          if (!piece.classList.contains('correct')) {
-            piece.style.opacity = '1';
-            piece.style.pointerEvents = 'auto';
-          }
-        });
-
-        if (currentPieceIndex === totalPieces) {
-          $('#puzzle-msg').style.display = 'block';
-          $('#puzzle-next').style.display = 'inline-block';
-          burst();
-        }
-      }
-    };
-    container.appendChild(p);
+    p.dataset.index = i; // Правильный индекс
+    p.dataset.current = i; // Текущий индекс
+    p.onclick = () => handlePieceClick(p);
+    pieces.push(p);
   }
   
-  const pieces = [...container.children];
-  pieces.sort(() => Math.random() - 0.5).forEach(p => container.appendChild(p));
+  // Перемешиваем визуально
+  let shuffled = [...Array(9).keys()].sort(() => Math.random() - 0.5);
+  
+  // Чтобы пазл не собрался сразу
+  if (shuffled.every((val, i) => val === i)) {
+    shuffled = [...Array(9).keys()].sort(() => Math.random() - 0.5);
+  }
+
+  pieces.forEach((p, i) => {
+    const bgRow = Math.floor(shuffled[i] / 3);
+    const bgCol = shuffled[i] % 3;
+    p.style.backgroundPosition = `${bgCol * 50}% ${bgRow * 50}%`;
+    p.dataset.current = shuffled[i];
+    container.appendChild(p);
+  });
+}
+
+let selectedPiece = null;
+
+function handlePieceClick(p) {
+  if (p.classList.contains('correct')) return;
+  
+  if (!selectedPiece) {
+    selectedPiece = p;
+    p.classList.add('selected');
+  } else {
+    if (selectedPiece === p) {
+      selectedPiece.classList.remove('selected');
+      selectedPiece = null;
+      return;
+    }
+    
+    // Меняем местами фон и текущие индексы
+    const tempBg = selectedPiece.style.backgroundPosition;
+    const tempIndex = selectedPiece.dataset.current;
+    
+    selectedPiece.style.backgroundPosition = p.style.backgroundPosition;
+    selectedPiece.dataset.current = p.dataset.current;
+    
+    p.style.backgroundPosition = tempBg;
+    p.dataset.current = tempIndex;
+    
+    selectedPiece.classList.remove('selected');
+    selectedPiece = null;
+    
+    checkPuzzle();
+  }
+}
+
+function checkPuzzle() {
+  const pieces = $$('.piece');
+  let isCorrect = true;
+  
+  pieces.forEach((p, i) => {
+    if (p.dataset.current != p.dataset.index) {
+      isCorrect = false;
+    }
+  });
+  
+  if (isCorrect) {
+    pieces.forEach(p => p.classList.add('correct'));
+    $('#puzzle-msg').style.display = 'block';
+    $('#puzzle-next').style.display = 'inline-block';
+    burst();
+  }
 }
 initPuzzle();
 
@@ -315,7 +374,8 @@ function openEnv() {
     f.classList.remove('lock');
 
     const now = new Date();
-    const testDate = new Date(2026, 11, 4, 15, 0, 0); 
+    // Время для проверки конверта (4 декабря 2026, 20:55)
+    const testDate = new Date(2026, 11, 4, 20, 55, 0); 
     const secretMsg = $('#secret-message');
     
     if (now < testDate) {
@@ -335,19 +395,14 @@ function music(v) {on = v;$('#mus').classList.toggle('off', !v);if (v) {ac = ac 
 $('#mus').onclick = () => music(!on);
 let was = 0;$('#vid').onplay = () => { was = on; if (on) music(0); };$('#vid').onpause = $('#vid').onended = () => { if (was) { was = 0; music(1); } };
 
-// --- ГЛОБАЛЬНАЯ ПРОВЕРКА ВРЕМЕНИ ---
+// --- ГЛОБАЛЬНАЯ ПРОВЕРКА ВРЕМЕНИ (4 декабря 2026, 20:55) ---
 function checkGlobalTime() {
   const now = new Date();
   
-  // ВНИМАНИЕ: ТЕСТОВОЕ ВРЕМЯ (для проверки). 
-  // 4 декабря 2026 года, 15:00
-  const testDate = new Date(2026, 11, 4, 20, 50, 0);
+  // Время смены сайта
+  const testDate = new Date(2026, 11, 4, 20, 55, 0);
   
-  // РЕАЛЬНОЕ ВРЕМЯ (16 декабря 2026, 19:30)
-  const realDate = new Date(2026, 11, 16, 19, 30, 0);
-  
-  // Для теста сейчас стоит testDate. 
-  // Перед релизом поменяйте на realDate!
+  // Если время наступило - показываем секретный экран
   if (now >= testDate) {
     $$('.screen').forEach(e => e.classList.remove('on'));
     $('#secret').style.display = 'flex';
