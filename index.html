@@ -5,11 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
 <title>Наш маршрут</title>
 <meta name="theme-color" content="#f8e8df">
-<meta property="og:title" content="Наш маршрут">
-<meta property="og:description" content="Открой первую станцию">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -18,73 +14,32 @@
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
   --photo:url("photo.jpg");
 }
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme=light]){
-    --bg:#2b171b; --bg2:#3d2227; --ink:#f6e3d8; --soft:#c9a39c; --acc:#d6747c; --gold:#e0a85a;
-    --card:rgba(255,255,255,.08); --line:rgba(224,168,90,.28);
-  }
-}
-:root[data-theme=dark]{
-  --bg:#2b171b; --bg2:#3d2227; --ink:#f6e3d8; --soft:#c9a39c; --acc:#d6747c; --gold:#e0a85a;
-  --card:rgba(255,255,255,.08); --line:rgba(224,168,90,.28);
-}
 *{box-sizing:border-box;margin:0; -webkit-tap-highlight-color:transparent;}
-html,body{height:100%; overscroll-behavior:none;}
-body{
-  background:radial-gradient(120% 80% at 15% 0%,var(--bg2),transparent 60%),var(--bg);
-  color:var(--ink); font:400 16px/1.6 var(--sans);
-  overflow:hidden; user-select:none;
-}
+html,body{height:100%; overscroll-behavior:none; overflow:hidden;}
+body{background:radial-gradient(120% 80% at 15% 0%,var(--bg2),transparent 60%),var(--bg); color:var(--ink); font:400 16px/1.6 var(--sans); user-select:none;}
 h1,h2,h3{font-family:var(--serif); font-weight:500; line-height:1.15;}
 
-/* Верхняя панель */
-.top{
-  position:fixed; z-index:20; left:0; right:0; top:0;
-  display:flex; justify-content:space-between; align-items:center;
-  padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 10px;
-  pointer-events:none;
-}
+.top{position:fixed; z-index:20; left:0; right:0; top:0; display:flex; justify-content:space-between; align-items:center; padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 10px; pointer-events:none;}
 .top>*{pointer-events:auto;}
 .dots{display:flex; gap:8px; transition:opacity .6s;}
 .dots i{width:26px; height:3px; border-radius:3px; background:var(--line); transition:background .8s;}
 .dots i.a{background:var(--gold);}
-#mus{
-  width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
-  background:var(--card); color:var(--ink); cursor:pointer; font-size:18px;
-  backdrop-filter:blur(8px); transition:.4s; display:grid; place-items:center;
-}
+#mus{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; font-size:18px; backdrop-filter:blur(8px); transition:.4s; display:grid; place-items:center;}
 #mus.off{opacity:.55; text-decoration:line-through;}
 body.hero #mus{color:#fff3e8; border-color:rgba(255,243,232,.4); background:rgba(255,243,232,.12);}
 
-/* Экраны */
-.screen{
-  position:fixed; inset:0; overflow-y:auto; display:flex;
-  padding:calc(env(safe-area-inset-top,0px) + 70px) 22px calc(env(safe-area-inset-bottom,0px) + 36px);
-  opacity:0; visibility:hidden; transition:opacity .8s ease, visibility .8s;
-  z-index:1;
-}
+.screen{position:fixed; inset:0; overflow-y:auto; display:flex; padding:calc(env(safe-area-inset-top,0px) + 70px) 22px calc(env(safe-area-inset-bottom,0px) + 36px); opacity:0; visibility:hidden; transition:opacity .8s ease, visibility .8s; z-index:1;}
 .screen.on{opacity:1; visibility:visible;}
 .wrap{margin:auto; width:100%; max-width:520px; text-align:center;}
 .eb{font:italic 500 20px var(--serif); color:var(--soft); margin-bottom:6px;}
 h2{font-size:clamp(30px,8vw,40px); margin-bottom:22px;}
 
-/* Кнопки */
-.btn{
-  display:inline-block; margin-top:24px; padding:16px 34px; border-radius:999px;
-  border:1px solid var(--acc); background:var(--acc); color:#fff7f0;
-  font:500 16px var(--sans); cursor:pointer; transition:transform .35s ease, box-shadow .35s ease, opacity .6s;
-  box-shadow:0 4px 15px rgba(180,83,92,.2);
-}
+.btn{display:inline-block; margin-top:24px; padding:16px 34px; border-radius:999px; border:1px solid var(--acc); background:var(--acc); color:#fff7f0; font:500 16px var(--sans); cursor:pointer; transition:transform .35s ease, box-shadow .35s ease; box-shadow:0 4px 15px rgba(180,83,92,.2);}
 .btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(180,83,92,.32);}
 .btn.light{background:#fff3e8; border-color:#fff3e8; color:#3b1d22;}
 .btn[hidden]{display:none;}
-:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
 
-/* Hero (Станция 0 и Финал) */
-.hero-bg{
-  position:fixed; inset:0;
-  background:linear-gradient(180deg,rgba(38,14,18,.5),rgba(38,14,18,.85)),var(--photo) 45% 30%/cover no-repeat;
-}
+.hero-bg{position:fixed; inset:0; background:linear-gradient(180deg,rgba(38,14,18,.5),rgba(38,14,18,.85)),var(--photo) 45% 30%/cover no-repeat;}
 .on .hero-bg{animation:kb 24s ease-out both;}
 @keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
 .hs{color:#fff3e8;}
@@ -96,54 +51,34 @@ h2{font-size:clamp(30px,8vw,40px); margin-bottom:22px;}
 .on .L{animation:fi 1.6s ease both; animation-delay:var(--d,0s);}
 @keyframes fi{from{opacity:0; filter:blur(7px); transform:translateY(10px)}to{opacity:1; filter:none; transform:translateY(0)}}
 
-/* Сердечки на фоне */
 #hearts{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0; transition:opacity 1.5s; overflow:hidden;}
 body.hero #hearts{opacity:1;}
 #hearts span{position:absolute; bottom:-30px; color:#f0c79a; animation:fl linear infinite;}
 @keyframes fl{to{transform:translateY(-115vh) rotate(25deg); opacity:0}}
 
-/* Панели и Викторина */
-.panel{
-  background:var(--card); border:1px solid var(--line); border-radius:24px;
-  padding:26px 20px; backdrop-filter:blur(12px); box-shadow:0 18px 50px -22px rgba(120,40,55,.3);
-}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px 20px; backdrop-filter:blur(12px); box-shadow:0 18px 50px -22px rgba(120,40,55,.3);}
 .qn{font:italic 500 18px var(--serif); color:var(--soft); margin-bottom:8px;}
 #qt{font-size:clamp(26px,7vw,34px); margin-bottom:20px;}
 .opts{display:grid; gap:10px;}
-.opt{
-  display:flex; align-items:center; gap:14px; width:100%; padding:16px 18px;
-  border:1px solid var(--line); border-radius:16px; background:transparent;
-  color:var(--ink); font:500 16px var(--sans); text-align:left; cursor:pointer;
-  transition:background .4s, border-color .4s, opacity .4s, transform .3s;
-}
+.opt{display:flex; align-items:center; gap:14px; width:100%; padding:16px 18px; border:1px solid var(--line); border-radius:16px; background:transparent; color:var(--ink); font:500 16px var(--sans); text-align:left; cursor:pointer; transition:background .4s, border-color .4s, opacity .4s, transform .3s;}
 .opt:not(:disabled):hover{background:var(--card); border-color:var(--acc); transform:translateX(3px);}
 .opt svg{width:92px; flex:none; color:var(--acc);}
 .opt.ok{border-color:var(--gold); background:color-mix(in srgb,var(--gold) 20%,transparent);}
 .opt.ok::after{content:'♥'; margin-left:auto; color:var(--gold);}
 .opt.miss{border-color:var(--acc); opacity:.6;}
 .opt.dim{opacity:.4;}
-#react{
-  min-height:0; max-height:0; overflow:hidden; opacity:0;
-  font:italic 500 21px/1.35 var(--serif); color:var(--acc);
-  transition:opacity .6s, max-height .6s, margin .6s;
-}
+#react{min-height:0; max-height:0; overflow:hidden; opacity:0; font:italic 500 21px/1.35 var(--serif); color:var(--acc); transition:opacity .6s, max-height .6s, margin .6s;}
 #react.show{max-height:120px; opacity:1; margin-top:18px;}
 .key{display:none;}
 .key.show{display:block; animation:fi 1s ease both;}
 .key svg{width:64px; color:var(--gold); margin-bottom:8px;}
-.chip{
-  display:inline-block; margin:6px 4px; padding:10px 22px; border:1px solid var(--gold);
-  border-radius:999px; font:italic 500 24px var(--serif); color:var(--ink);
-  background:color-mix(in srgb,var(--gold) 14%,transparent); transition:all .8s;
-}
+.chip{display:inline-block; margin:6px 4px; padding:10px 22px; border:1px solid var(--gold); border-radius:999px; font:italic 500 24px var(--serif); color:var(--ink); background:color-mix(in srgb,var(--gold) 14%,transparent); transition:all .8s;}
 .chip.lock{border-style:dashed; color:var(--soft); background:transparent;}
 
-/* Видео */
 .frame{padding:10px; background:#fff6ee; border-radius:24px; box-shadow:0 22px 50px rgba(90,30,40,.22); transform:rotate(-.6deg);}
 .frame video{display:block; width:100%; max-height:58vh; border-radius:15px; background:#2b171b;}
 .cap{margin-top:14px; font:italic 500 19px var(--serif); color:var(--soft);}
 
-/* Игра (Найди пары) */
 .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:340px; margin:0 auto;}
 .c{aspect-ratio:3/4; perspective:700px; border:0; background:none; cursor:pointer; padding:0; position:relative;}
 .c i{position:absolute; inset:0; border-radius:14px; backface-visibility:hidden; display:grid; place-items:center; transition:transform .5s ease;}
@@ -154,28 +89,16 @@ body.hero #hearts{opacity:1;}
 .c.dn .f{background:color-mix(in srgb,var(--gold) 28%,#fff6ee);}
 .mv{margin-top:16px; color:var(--soft); font-size:14px;}
 
-/* Пазл */
-#puzzle-container {
-  width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
-  background: var(--line); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
-}
-.piece {
-  background-image: url('assets/puzzle.jpg'); /* Убедитесь, что фото называется puzzle.jpg */
-  background-size: 300% 300%; cursor: pointer;
-  transition: transform 0.2s;
-}
-.piece:active { transform: scale(0.95); }
+/* Пазл - обновленный */
+#puzzle-container {width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;}
+.piece {background-image: url('assets/puzzle.jpg'); background-size: 300% 300%; cursor: pointer; transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.1);}
+.piece:active {transform: scale(0.95);}
+.piece.correct {border: 2px solid var(--gold); opacity: 0.8; pointer-events: none;}
 
-/* Конверт */
-.env{position:relative; width:min(300px,78vw); height:196px; margin:150px auto 18px; cursor:pointer;}
+.env{position:relative; width:min(300px,78vw); height:196px; margin:50px auto 18px; cursor:pointer;}
 .env div{position:absolute;}
 .env .bk{inset:0; background:#d99e86; border-radius:8px; box-shadow:0 10px 20px rgba(0,0,0,.1);}
-.env .lt{
-  left:7%; right:7%; top:5%; bottom:5%; background:#fff6ee; border-radius:5px;
-  display:grid; place-items:center; color:#3b1d22; font:italic 500 25px/1.2 var(--serif);
-  padding:10px; transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .7s; z-index:1;
-}
+.env .lt{left:7%; right:7%; top:5%; bottom:5%; background:#fff6ee; border-radius:5px; display:grid; place-items:center; color:#3b1d22; font:italic 500 25px/1.2 var(--serif); padding:10px; transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .7s; z-index:1;}
 .env .fr{inset:0; background:#e8b49b; clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%); z-index:2; border-radius:8px;}
 .env .fp{left:0; right:0; top:0; height:54%; background:#cf8f78; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .9s ease; z-index:3;}
 .env .hs2{left:50%; top:44%; transform:translate(-50%,-50%); z-index:4; color:#f6dca8; font-size:22px; transition:opacity .4s;}
@@ -185,163 +108,102 @@ body.hero #hearts{opacity:1;}
 .env:not(.open){animation:pu 2.6s ease-in-out infinite;}
 @keyframes pu{50%{transform:scale(1.035)}}
 #ft{max-height:0; overflow:hidden; opacity:0; transition:opacity 1.2s ease .9s, max-height 1.2s ease .9s;}
-#ft.show{max-height:400px; opacity:1;} /* Увеличили высоту для секретного текста */
+#ft.show{max-height:600px; opacity:1;}
 #ft p{font:italic 500 23px/1.35 var(--serif); margin-bottom:10px;}
 #ft strong{display:block; font:600 clamp(32px,9vw,44px)/1.1 var(--serif); color:var(--acc);}
+#secret-message {font-size: 19px !important; color: var(--soft) !important; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 15px; line-height: 1.4;}
 
-/* Взрыв сердечек */
 .bs{position:fixed; left:50%; top:45%; z-index:50; pointer-events:none; color:var(--gold); animation:bs 1.6s cubic-bezier(.2,.8,.4,1) forwards;}
 @keyframes bs{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(40deg); opacity:0;}}
 
-.hs h1>span{font-family:'Marck Script','Cormorant Garamond',cursive; font-weight:400; font-size:1.08em;}
-
-/* Фоновые эффекты */
-body::before{
-  content:''; position:fixed; inset:-20%; z-index:0; pointer-events:none;
-  background:radial-gradient(40% 35% at 25% 30%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),
-             radial-gradient(35% 35% at 80% 75%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);
-  filter:blur(30px); animation:dr 22s ease-in-out infinite alternate;
-}
+body::before{content:''; position:fixed; inset:-20%; z-index:0; pointer-events:none; background:radial-gradient(40% 35% at 25% 30%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%), radial-gradient(35% 35% at 80% 75%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%); filter:blur(30px); animation:dr 22s ease-in-out infinite alternate;}
 @keyframes dr{to{transform:translate(6%,-5%) scale(1.12)}}
-body::after{
-  content:''; position:fixed; inset:0; z-index:30; pointer-events:none; opacity:.06;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
-@media(prefers-reduced-motion:reduce){
-  *, .on .hero-bg{animation-duration:.01s!important; transition-duration:.01s!important;}
-}
+@media(prefers-reduced-motion:reduce){*, .on .hero-bg{animation-duration:.01s!important; transition-duration:.01s!important;}}
 </style>
 </head>
 <body>
 <div id="hearts"></div>
 <div class="top">
   <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
-  <button id="mus" class="off" aria-label="Музыка включить или выключить" title="Музыка">♪</button>
+  <button id="mus" class="off" aria-label="Музыка включить или выключить">♪</button>
 </div>
 
-<!-- Станция 0 -->
 <section class="screen hs on" id="s0">
   <div class="hero-bg"></div>
   <div class="wrap">
-    <h1>
-      <span class="L" style="--d:.5s">Для самой любимой.</span>
-      <em class="L" style="--d:2s">2 года — это не цифра.</em>
-      <span class="L" style="--d:3.6s">Это наш маршрут.</span>
-    </h1>
+    <h1><span class="L" style="--d:.5s">Для самой любимой.</span><em class="L" style="--d:2s">2 года — это не цифра.</em><span class="L" style="--d:3.6s">Это наш маршрут.</span></h1>
     <button class="btn light L" style="--d:5.2s" onclick="go('s1')">Открыть первую станцию</button>
-    <p class="sub L" style="--d:6s">Проходи спокойно. Подсказки будут. В конце тебя ждёт кое-что важное.</p>
   </div>
 </section>
 
-<!-- Станция 1 -->
 <section class="screen" id="s1">
   <div class="wrap">
     <div id="qw">
       <div class="eb">Станция 1. Викторина</div>
-      <div class="panel">
-        <div class="qn" id="qn"></div>
-        <h2 id="qt"></h2>
-        <div id="opts" class="opts"></div>
-        <div id="react"></div>
-      </div>
+      <div class="panel"><div class="qn" id="qn"></div><h2 id="qt"></h2><div id="opts" class="opts"></div><div id="react"></div></div>
       <button class="btn" id="qnext" hidden></button>
     </div>
     <div class="key panel" id="k1">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="32" r="10"/><path d="M30 32h28M50 32v9M41 32v7"/></svg>
-      <h2 style="margin-bottom:8px">Ты открыла наш архив.</h2>
-      <p style="color:var(--soft)">Вот первый ключ</p>
-      <div class="chip" style="margin-top:14px">16 декабря</div><br>
-      <button class="btn" onclick="go('s2')">К станции 2</button>
+      <h2 style="margin-bottom:8px">Ты открыла наш архив.</h2><p style="color:var(--soft)">Вот первый ключ</p><div class="chip" style="margin-top:14px">16 декабря</div><br><button class="btn" onclick="go('s2')">К станции 2</button>
     </div>
   </div>
 </section>
 
-<!-- Станция 2 -->
 <section class="screen" id="s2">
   <div class="wrap">
-    <div class="eb">Станция 2</div>
-    <h2>Архив воспоминаний</h2>
-    <div class="frame">
-      <video id="vid" controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video>
-    </div>
-    <p class="cap">Два года — за пару минут</p>
-    <button class="btn" onclick="go('s3')">Идём дальше</button>
+    <div class="eb">Станция 2</div><h2>Архив воспоминаний</h2>
+    <div class="frame"><video id="vid" controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+    <p class="cap">Два года — за пару минут</p><button class="btn" onclick="go('s3')">Идём дальше</button>
   </div>
 </section>
 
-<!-- Станция 3 (Игра) -->
 <section class="screen" id="s3">
   <div class="wrap">
     <div id="gw">
-      <div class="eb">Станция 3. Найди пары</div>
-      <h2>Собери воспоминания</h2>
-      <div class="grid" id="grid"></div>
-      <div class="mv" id="mv">Ходов: 0</div>
+      <div class="eb">Станция 3. Найди пары</div><h2>Собери воспоминания</h2>
+      <div class="grid" id="grid"></div><div class="mv" id="mv">Ходов: 0</div>
     </div>
     <div class="key panel" id="k2">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="32" r="10"/><path d="M30 32h28M50 32v9M41 32v7"/></svg>
-      <h2 style="margin-bottom:8px">Ты собрала второй ключ.</h2>
-      <p style="color:var(--soft)">Ещё один фрагмент</p>
-      <div class="chip" style="margin-top:14px">19:30</div><br>
-      <button class="btn" onclick="go('s4')">К пазлу</button>
+      <h2 style="margin-bottom:8px">Ты собрала второй ключ.</h2><p style="color:var(--soft)">Ещё один фрагмент</p><div class="chip" style="margin-top:14px">19:30</div><br><button class="btn" onclick="go('s4')">К пазлу</button>
     </div>
   </div>
 </section>
 
-<!-- Станция 4 (Пазл) -->
 <section class="screen" id="s4">
   <div class="wrap">
-    <div class="eb">Станция 4. Собери нас</div>
-    <h2>Наша история</h2>
-    <p style="margin-bottom: 20px; color: var(--soft);">Нажимай на кусочки, чтобы поменять их местами.</p>
+    <div class="eb">Станция 4. Собери нас</div><h2>Наша история</h2>
+    <p style="margin-bottom: 20px; color: var(--soft);">Нажимай на кусочки, чтобы они встали на свои места.</p>
     <div id="puzzle-container"></div>
     <div id="puzzle-msg" style="margin-top: 20px; font: italic 500 22px var(--serif); color: var(--acc); display: none;">У тебя получилось! Ты собрала нас ❤️</div>
     <button class="btn" id="puzzle-next" style="display: none;" onclick="go('s5')">К финалу</button>
   </div>
 </section>
 
-<!-- Станция 5 (Финал и Конверт) -->
 <section class="screen" id="s5">
   <div class="wrap">
-    <div class="eb">Станция 5. Финал</div>
-    <h2>Три фрагмента</h2>
+    <div class="eb">Станция 5. Финал</div><h2>Три фрагмента</h2>
     <div>
-      <span class="chip">16 декабря</span>
-      <span class="chip">19:30</span>
-      <span class="chip lock" id="f3">?</span>
+      <span class="chip">16 декабря</span><span class="chip">19:30</span><span class="chip lock" id="f3">?</span>
     </div>
-    <div class="env" id="env" role="button" tabindex="0" aria-label="Открыть конверт">
-      <div class="bk"></div>
-      <div class="lt" id="lt">Нажми<br>на конверт</div>
-      <div class="fr"></div>
-      <div class="fp"></div>
-      <div class="hs2">♥</div>
-    </div>
+    <div class="env" id="env" role="button" tabindex="0"><div class="bk"></div><div class="lt" id="lt">Нажми<br>на конверт</div><div class="fr"></div><div class="fp"></div><div class="hs2">♥</div></div>
     <div id="ft">
       <p>Это не просто дата. Это начало нашего вечера.</p>
       <strong>16 декабря, 19:30.</strong>
-      <p id="secret-message" style="margin-top: 20px; font-size: 18px; color: var(--soft);"></p>
+      <p id="secret-message"></p>
     </div>
   </div>
 </section>
 
-<!-- Экран Конец -->
 <section class="screen hs" id="end">
   <div class="hero-bg"></div>
-  <div class="wrap">
-    <h1>
-      <span class="L" style="--d:.6s">Ты дошла до конца.</span>
-      <em class="L" style="--d:2.6s">Теперь просто посмотри на меня.</em>
-    </h1>
-  </div>
+  <div class="wrap"><h1><span class="L" style="--d:.6s">Ты дошла до конца.</span><em class="L" style="--d:2.6s">Теперь просто посмотри на меня.</em></h1></div>
 </section>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const order = ['s0','s1','s2','s3','s4','s5'];
 
-// Навигация
 function go(id) {
   $$('.screen').forEach(e => e.classList.toggle('on', e.id === id));
   document.body.classList.toggle('hero', id === 's0' || id === 'end');
@@ -352,23 +214,9 @@ function go(id) {
   if (id !== 's2' && $('#vid')) $('#vid').pause();
 }
 
-function route() { if (location.hash === '#final') go('end'); }
-addEventListener('hashchange', route);
+for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent='♥';s.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*12}px;opacity:${.15+Math.random()*.3};animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;$('#hearts').append(s)}
 
-// Фоновые сердечки
-for (let i = 0; i < 16; i++) {
-  const s = document.createElement('span');
-  s.textContent = '♥';
-  s.style.cssText = `left:${Math.random()*100}%;font-size:${8+Math.random()*12}px;opacity:${.15+Math.random()*.3};animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;
-  $('#hearts').append(s);
-}
-
-// Викторина
-const P = [
-  'M8 36V31Q8 28 13 27L33 24Q45 14 61 14H77Q91 15 101 26L111 28Q116 30 116 36Z',
-  'M8 36V29Q8 26 13 25L31 22Q42 9 62 9H80Q98 12 108 25L113 27Q116 29 116 36Z',
-  'M8 36V30Q8 27 13 26L32 24Q40 14 54 13H76Q88 14 96 24L110 26Q116 28 116 36Z'
-];
+const P = ['M8 36V31Q8 28 13 27L33 24Q45 14 61 14H77Q91 15 101 26L111 28Q116 30 116 36Z','M8 36V29Q8 26 13 25L31 22Q42 9 62 9H80Q98 12 108 25L113 27Q116 29 116 36Z','M8 36V30Q8 27 13 26L32 24Q40 14 54 13H76Q88 14 96 24L110 26Q116 28 116 36Z'];
 const car = k => `<svg viewBox="0 0 124 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${P[k]}"/><circle cx="33" cy="37" r="6.5" fill="var(--bg)"/><circle cx="92" cy="37" r="6.5" fill="var(--bg)"/></svg>`;
 
 const Q = [
@@ -379,196 +227,74 @@ const Q = [
   { q: 'Наше время года?', o: ['Зима', 'Весна', 'Лето', 'Осень'], ok: [0], y: 'Конечно, зима. Снаружи холодно, рядом тепло.', n: 'Почти, но я всё равно тебя люблю. Наше время года — зима.' }
 ];
 
-function burst() {
-  for (let i = 0; i < 30; i++) {
-    const s = document.createElement('span');
-    s.className = 'bs';
-    s.textContent = i % 3 ? '♥' : '✦';
-    s.style.cssText = `--x:${Math.random()*400-200}px; --y:${-Math.random()*350-20}px; font-size:${12+Math.random()*18}px; animation-delay:${Math.random()*.2}s`;
-    document.body.append(s);
-    setTimeout(() => s.remove(), 1800);
-  }
-}
+function burst() {for (let i = 0; i < 30; i++) {const s = document.createElement('span');s.className = 'bs';s.textContent = i % 3 ? '♥' : '✦';s.style.cssText = `--x:${Math.random()*400-200}px; --y:${-Math.random()*350-20}px; font-size:${12+Math.random()*18}px; animation-delay:${Math.random()*.2}s`;document.body.append(s);setTimeout(() => s.remove(), 1800);}}
 
 let qi = 0;
-function showQ() {
-  const q = Q[qi];
-  $('#qn').textContent = `Вопрос ${qi + 1} из ${Q.length}`;
-  $('#qt').textContent = q.q;
-  $('#react').className = '';
-  $('#qnext').hidden = true;
-  const b = $('#opts');
-  b.innerHTML = '';
-  q.o.forEach((t, k) => {
-    const e = document.createElement('button');
-    e.className = 'opt';
-    e.innerHTML = (q.cars ? car(k) : '') + `<span>${t}</span>`;
-    e.onclick = () => pick(k);
-    b.append(e);
-  });
-}
-
-function pick(k) {
-  const q = Q[qi], bs = $$('.opt');
-  if (bs[0].disabled) return;
-  bs.forEach((b, i) => {
-    b.disabled = true;
-    b.classList.add(q.ok.includes(i) ? 'ok' : i === k ? 'miss' : 'dim');
-  });
-  $('#react').textContent = q.ok.includes(k) ? q.y : q.n;
-  $('#react').className = 'show';
-  const n = $('#qnext');
-  n.textContent = qi < Q.length - 1 ? 'Дальше' : 'Открыть ключ';
-  n.hidden = false;
-  if (navigator.vibrate) navigator.vibrate(50);
-}
-
-$('#qnext').onclick = () => {
-  if (++qi < Q.length) showQ();
-  else {
-    $('#qw').style.display = 'none';
-    $('#k1').classList.add('show');
-    burst();
-    $('.dots i:nth-child(1)').classList.add('a');
-  }
-};
+function showQ() {const q = Q[qi];$('#qn').textContent = `Вопрос ${qi + 1} из ${Q.length}`;$('#qt').textContent = q.q;$('#react').className = '';$('#qnext').hidden = true;const b = $('#opts');b.innerHTML = '';q.o.forEach((t, k) => {const e = document.createElement('button');e.className = 'opt';e.innerHTML = (q.cars ? car(k) : '') + `<span>${t}</span>`;e.onclick = () => pick(k);b.append(e);});}
+function pick(k) {const q = Q[qi], bs = $$('.opt');if (bs[0].disabled) return;bs.forEach((b, i) => {b.disabled = true;b.classList.add(q.ok.includes(i) ? 'ok' : i === k ? 'miss' : 'dim');});$('#react').textContent = q.ok.includes(k) ? q.y : q.n;$('#react').className = 'show';const n = $('#qnext');n.textContent = qi < Q.length - 1 ? 'Дальше' : 'Открыть ключ';n.hidden = false;if (navigator.vibrate) navigator.vibrate(50);}
+$('#qnext').onclick = () => {if (++qi < Q.length) showQ();else {$('#qw').style.display = 'none';$('#k1').classList.add('show');burst();}};
 showQ();
 
-// Игра "Найди пары"
 const sy = ['🌹', '🥂', '💌', '❄️', '🚗', '✨'];
 let deck = [...sy, ...sy].sort(() => Math.random() - .5), op = [], lk = 0, fd = 0, mv = 0;
+deck.forEach(s => {const c = document.createElement('button');c.className = 'c';c.dataset.s = s;c.innerHTML = '<i class="b">♥</i><i class="f">' + s + '</i>';c.onclick = () => {if (lk || c.classList.contains('fl')) return;c.classList.add('fl');if (navigator.vibrate) navigator.vibrate(20);op.push(c);if (op.length < 2) return;$('#mv').textContent = 'Ходов: ' + (++mv);const [a, b] = op;if (a.dataset.s === b.dataset.s) {a.classList.add('dn');b.classList.add('dn');op = [];if (++fd === 6) setTimeout(() => {$('#gw').style.display = 'none';$('#k2').classList.add('show');burst();}, 800);} else {lk = 1;setTimeout(() => {a.classList.remove('fl');b.classList.remove('fl');op = [];lk = 0;}, 800);}};$('#grid').append(c);});
 
-deck.forEach(s => {
-  const c = document.createElement('button');
-  c.className = 'c';
-  c.dataset.s = s;
-  c.setAttribute('aria-label', 'Карточка');
-  c.innerHTML = '<i class="b">♥</i><i class="f">' + s + '</i>';
-  c.onclick = () => {
-    if (lk || c.classList.contains('fl')) return;
-    c.classList.add('fl');
-    if (navigator.vibrate) navigator.vibrate(20);
-    op.push(c);
-    if (op.length < 2) return;
-    $('#mv').textContent = 'Ходов: ' + (++mv);
-    const [a, b] = op;
-    if (a.dataset.s === b.dataset.s) {
-      a.classList.add('dn');
-      b.classList.add('dn');
-      op = [];
-      if (++fd === 6) setTimeout(() => {
-        $('#gw').style.display = 'none';
-        $('#k2').classList.add('show');
-        burst();
-      }, 800);
-    } else {
-      lk = 1;
-      setTimeout(() => {
-        a.classList.remove('fl');
-        b.classList.remove('fl');
-        op = [];
-        lk = 0;
-      }, 800);
-    }
-  };
-  $('#grid').append(c);
-});
-
-// Пазл (Станция 4)
+// --- НОВЫЙ ПАЗЛ (БЕЗ ПЕРЕТАСКИВАНИЯ, КЛИКЕР) ---
 function initPuzzle() {
   const container = $('#puzzle-container');
   container.innerHTML = '';
-  const pieces = [];
-  
-  // Создаем 9 кусочков (3x3)
-  for (let i = 0; i < 9; i++) {
+  const totalPieces = 9;
+  let currentPieceIndex = 0;
+
+  // Создаем все 9 кусочков
+  for (let i = 0; i < totalPieces; i++) {
     const p = document.createElement('div');
     p.className = 'piece';
     const row = Math.floor(i / 3);
     const col = i % 3;
     p.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
-    p.dataset.index = i; // Запоминаем правильный индекс
-    p.onclick = () => handlePieceClick(p);
-    pieces.push(p);
+    p.dataset.correctIndex = i;
+    
+    // Изначально все кусочки "спрятаны" или перемешаны, но мы будем открывать их по клику
+    p.style.opacity = '0'; 
+    p.style.pointerEvents = 'none';
+    
+    p.onclick = () => {
+      if (p.classList.contains('correct')) return;
+      
+      // Если кликнули на "правильный" кусочек (тот, который должен быть следующим)
+      if (p.dataset.correctIndex == currentPieceIndex) {
+        p.style.opacity = '1';
+        p.classList.add('correct');
+        currentPieceIndex++;
+        
+        // Включаем следующий кусочек в случайном порядке (просто делаем все оставшиеся кликабельными)
+        const allPieces = $$('.piece');
+        allPieces.forEach(piece => {
+          if (!piece.classList.contains('correct')) {
+            piece.style.opacity = '1';
+            piece.style.pointerEvents = 'auto';
+          }
+        });
+
+        // Проверяем, собрали ли всё
+        if (currentPieceIndex === totalPieces) {
+          $('#puzzle-msg').style.display = 'block';
+          $('#puzzle-next').style.display = 'inline-block';
+          burst();
+        }
+      }
+    };
+    container.appendChild(p);
   }
   
-  // Перемешиваем кусочки
-  let shuffled = [...pieces].sort(() => Math.random() - 0.5);
-  
-  // Проверяем, чтобы пазл не был собран сразу (перемешиваем еще раз, если нужно)
-  let isSolved = shuffled.every((p, i) => p.dataset.index == i);
-  if (isSolved) {
-    shuffled = [...pieces].sort(() => Math.random() - 0.5);
-  }
-  
-  shuffled.forEach(p => container.appendChild(p));
+  // Перемешиваем визуально кусочки в контейнере
+  const pieces = [...container.children];
+  pieces.sort(() => Math.random() - 0.5).forEach(p => container.appendChild(p));
 }
-
-let selectedPiece = null;
-
-function handlePieceClick(p) {
-  if (p.classList.contains('correct')) return;
-  
-  if (!selectedPiece) {
-    // Выбираем первый кусочек
-    selectedPiece = p;
-    p.style.transform = 'scale(0.9)';
-    p.style.border = '3px solid var(--gold)';
-    p.style.zIndex = '10';
-  } else {
-    if (selectedPiece === p) {
-      // Отмена выбора
-      selectedPiece.style.transform = '';
-      selectedPiece.style.border = '';
-      selectedPiece.style.zIndex = '';
-      selectedPiece = null;
-      return;
-    }
-    
-    // Меняем местами два кусочка
-    const tempBg = selectedPiece.style.backgroundPosition;
-    const tempIndex = selectedPiece.dataset.index;
-    
-    selectedPiece.style.backgroundPosition = p.style.backgroundPosition;
-    selectedPiece.dataset.index = p.dataset.index;
-    
-    p.style.backgroundPosition = tempBg;
-    p.dataset.index = tempIndex;
-    
-    // Сбрасываем выделение
-    selectedPiece.style.transform = '';
-    selectedPiece.style.border = '';
-    selectedPiece.style.zIndex = '';
-    selectedPiece = null;
-    
-    checkPuzzle();
-  }
-}
-
-function checkPuzzle() {
-  const pieces = $$('.piece');
-  let isCorrect = true;
-  
-  // Проверяем, стоит ли каждый кусочек на своем месте
-  pieces.forEach((p, i) => {
-    if (p.dataset.index != i) {
-      isCorrect = false;
-    }
-  });
-  
-  if (isCorrect) {
-    pieces.forEach(p => {
-      p.classList.add('correct');
-      p.style.border = '2px solid var(--gold)';
-    });
-    $('#puzzle-msg').style.display = 'block';
-    $('#puzzle-next').style.display = 'inline-block';
-    burst();
-  }
-}
-
 initPuzzle();
-// Логика конверта и секретного сообщения
+
+// --- ЛОГИКА ВРЕМЕНИ И КОНВЕРТА ---
 function openEnv() {
   const e = $('#env');
   if (e.classList.contains('open')) return;
@@ -582,87 +308,37 @@ function openEnv() {
     f.textContent = 'Ресторан «Мамука»';
     f.classList.remove('lock');
 
-    // Логика времени и сообщений
     const now = new Date();
-    // Тестовое время: 4 декабря 2026 года, 15:00 (месяцы в JS с 0, поэтому 11 - это декабрь)
-    const testDate = new Date(2026, 11, 4, 15, 0, 0);
-    // Реальное время: 16 декабря 2026 года, 19:30
-    const realDate = new Date(2026, 11, 16, 19, 30, 0);
+    // ВНИМАНИЕ: ТЕСТОВОЕ ВРЕМЯ (для проверки). 
+    // Если сейчас больше этого времени - покажет признание.
+    // 4 декабря 2025 года, 15:00 (месяц 11 = декабрь)
+    const testDate = new Date(2025, 11, 4, 15, 0, 0);
+    
+    // РЕАЛЬНОЕ ВРЕМЯ (16 декабря 2025, 19:30)
+    const realDate = new Date(2025, 11, 16, 19, 30, 0);
     
     const secretMsg = $('#secret-message');
     
-    // Если сейчас ДО тестового времени (чтобы ты мог проверить)
+    // Логика: если сейчас ДО тестового времени - показываем подсказку.
+    // Если ПОСЛЕ - показываем признание.
     if (now < testDate) {
         secretMsg.innerHTML = `У меня для тебя еще кое-что…<br>Когда мы с тобой будем в ресторане, открой сайт еще раз, и посмотри что будет 😊✨`;
-        secretMsg.style.display = 'block';
-    } 
-    // Если время наступило (или прошло)
-    else if (now >= realDate || now >= testDate) {
-        // Обрати внимание: для теста сейчас сработает условие now >= testDate (так как сегодня 4 декабря)
-        // Для финального релиза нужно будет убрать проверку на testDate, оставив только now >= realDate
-        
+    } else {
         secretMsg.innerHTML = `Зайка спасибо тебе за все счастливые моменты в моей жизни. Просто представить сложно о том, как много нам еще предстоит вместе пройти. Ты красива как чистый бриллиант, ты мила как маленький котик. Я тебя всегда любил, люблю и буду любить тебя. Я тебя просто обожаю, моя ты любимка. А теперь просто посмотри на меня в очередной раз своими милыми глазами, и мы продолжим вечер 🥰💖`;
-        secretMsg.style.display = 'block';
     }
   }, 800);
 }
-
 $('#env').onclick = openEnv;
-$('#env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') openEnv() };
 
-// Музыка (Web Audio API)
+// --- МУЗЫКА ---
 let ac, mg, tm, on = 0, ci = 0;
-const C = [
-  [110, 220, 261.63, 329.63, 440],
-  [87.31, 174.61, 261.63, 349.23, 440],
-  [130.81, 196, 261.63, 329.63, 392],
-  [98, 196, 246.94, 293.66, 392]
-];
-
-function tone(f, t, d, v) {
-  const o = ac.createOscillator(), g = ac.createGain();
-  o.type = 'sine';
-  o.frequency.value = f;
-  g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(v, t + .12);
-  g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  o.connect(g); g.connect(mg); o.start(t); o.stop(t + d + .1);
-}
-
-function bar() {
-  const t = ac.currentTime + .05, c = C[ci++ % 4];
-  tone(c[0], t, 4, .09);
-  c.slice(1).forEach((f, i) => tone(f, t + i * .5, 2.6, .05));
-  tone(c[4] * 2, t + 2.2, 2, .02);
-}
-
-function music(v) {
-  on = v;
-  $('#mus').classList.toggle('off', !v);
-  if (v) {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    mg = mg || ac.createGain();
-    mg.connect(ac.destination);
-    if (ac.state === 'suspended') ac.resume();
-    mg.gain.cancelScheduledValues(0);
-    mg.gain.linearRampToValueAtTime(.6, ac.currentTime + 1.5);
-    bar();
-    tm = setInterval(bar, 4000);
-  } else if (ac) {
-    clearInterval(tm);
-    mg.gain.linearRampToValueAtTime(0, ac.currentTime + 1);
-  }
-}
+const C = [[110, 220, 261.63, 329.63, 440],[87.31, 174.61, 261.63, 349.23, 440],[130.81, 196, 261.63, 329.63, 392],[98, 196, 246.94, 293.66, 392]];
+function tone(f, t, d, v) {const o = ac.createOscillator(), g = ac.createGain();o.type = 'sine';o.frequency.value = f;g.gain.setValueAtTime(0, t);g.gain.linearRampToValueAtTime(v, t + .12);g.gain.exponentialRampToValueAtTime(.0001, t + d);o.connect(g);g.connect(mg);o.start(t);o.stop(t + d + .1);}
+function bar() {const t = ac.currentTime + .05, c = C[ci++ % 4];tone(c[0], t, 4, .09);c.slice(1).forEach((f, i) => tone(f, t + i * .5, 2.6, .05));tone(c[4] * 2, t + 2.2, 2, .02);}
+function music(v) {on = v;$('#mus').classList.toggle('off', !v);if (v) {ac = ac || new (window.AudioContext || window.webkitAudioContext)();mg = mg || ac.createGain();mg.connect(ac.destination);if (ac.state === 'suspended') ac.resume();mg.gain.cancelScheduledValues(0);mg.gain.linearRampToValueAtTime(.6, ac.currentTime + 1.5);bar();tm = setInterval(bar, 4000);} else if (ac) {clearInterval(tm);mg.gain.linearRampToValueAtTime(0, ac.currentTime + 1);}}
 $('#mus').onclick = () => music(!on);
-
-// Управление видео и музыкой
-let was = 0;
-$('#vid').onplay = () => { was = on; if (on) music(0); };
-$('#vid').onpause = $('#vid').onended = () => { if (was) { was = 0; music(1); } };
-
-// Старт
+let was = 0;$('#vid').onplay = () => { was = on; if (on) music(0); };$('#vid').onpause = $('#vid').onended = () => { if (was) { was = 0; music(1); } };
 go('s0');
-route();
 </script>
 </body>
 </html>
