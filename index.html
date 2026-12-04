@@ -17,20 +17,27 @@
 *{box-sizing:border-box;margin:0; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%; overscroll-behavior:none; overflow:hidden;}
 
-/* Красивый переливающийся фон */
+/* Красивый размытый фон */
 body{
-  background:radial-gradient(120% 80% at 15% 0%,var(--bg2),transparent 60%),var(--bg); 
+  background: var(--bg);
   color:var(--ink); font:400 16px/1.6 var(--sans); user-select:none;
 }
+/* Мягкие цветовые пятна на фоне (как на 2 скрине) */
 body::before{
-  content:''; position:fixed; inset:-20%; z-index:0; pointer-events:none;
-  background:radial-gradient(40% 35% at 25% 30%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),
-             radial-gradient(35% 35% at 80% 75%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);
-  filter:blur(30px); animation:dr 22s ease-in-out infinite alternate;
+  content:''; position:fixed; inset:-20%; z-index:-1; pointer-events:none;
+  background:radial-gradient(circle at 20% 30%, rgba(201,143,69,0.3) 0%, transparent 50%),
+             radial-gradient(circle at 80% 70%, rgba(180,83,92,0.3) 0%, transparent 50%),
+             radial-gradient(circle at 50% 50%, #efcfc3 0%, transparent 70%);
+  filter:blur(40px); 
+  animation:dr 20s ease-in-out infinite alternate;
 }
-@keyframes dr{to{transform:translate(6%,-5%) scale(1.12)}}
+@keyframes dr{
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(2%, -2%); }
+}
+/* Легкая текстура поверх фона */
 body::after{
-  content:''; position:fixed; inset:0; z-index:30; pointer-events:none; opacity:.06;
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.04;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -56,7 +63,7 @@ h2{font-size:clamp(30px,8vw,40px); margin-bottom:22px;}
 .btn.light{background:#fff3e8; border-color:#fff3e8; color:#3b1d22;}
 .btn[hidden]{display:none;}
 
-.hero-bg{position:fixed; inset:0; background:linear-gradient(180deg,rgba(38,14,18,.5),rgba(38,14,18,.85)),var(--photo) 45% 30%/cover no-repeat;}
+.hero-bg{position:fixed; inset:0; background:linear-gradient(180deg,rgba(38,14,18,.4),rgba(38,14,18,.85)),var(--photo) 45% 30%/cover no-repeat;}
 .on .hero-bg{animation:kb 24s ease-out both;}
 @keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
 .hs{color:#fff3e8;}
@@ -73,7 +80,7 @@ body.hero #hearts{opacity:1;}
 #hearts span{position:absolute; bottom:-30px; color:#f0c79a; animation:fl linear infinite;}
 @keyframes fl{to{transform:translateY(-115vh) rotate(25deg); opacity:0}}
 
-.panel{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px 20px; backdrop-filter:blur(12px); box-shadow:0 18px 50px -22px rgba(120,40,55,.3);}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px 20px; backdrop-filter:blur(12px); box-shadow:0 18px 50px -22px rgba(120,40,55,.2);}
 .qn{font:italic 500 18px var(--serif); color:var(--soft); margin-bottom:8px;}
 #qt{font-size:clamp(26px,7vw,34px); margin-bottom:20px;}
 .opts{display:grid; gap:10px;}
@@ -92,7 +99,7 @@ body.hero #hearts{opacity:1;}
 .chip{display:inline-block; margin:6px 4px; padding:10px 22px; border:1px solid var(--gold); border-radius:999px; font:italic 500 24px var(--serif); color:var(--ink); background:color-mix(in srgb,var(--gold) 14%,transparent); transition:all .8s;}
 .chip.lock{border-style:dashed; color:var(--soft); background:transparent;}
 
-.frame{padding:10px; background:#fff6ee; border-radius:24px; box-shadow:0 22px 50px rgba(90,30,40,.22); transform:rotate(-.6deg);}
+.frame{padding:10px; background:#fff6ee; border-radius:24px; box-shadow:0 22px 50px rgba(90,30,40,.15); transform:rotate(-.6deg);}
 .frame video{display:block; width:100%; max-height:58vh; border-radius:15px; background:#2b171b;}
 .cap{margin-top:14px; font:italic 500 19px var(--serif); color:var(--soft);}
 
@@ -106,7 +113,7 @@ body.hero #hearts{opacity:1;}
 .c.dn .f{background:color-mix(in srgb,var(--gold) 28%,#fff6ee);}
 .mv{margin-top:16px; color:var(--soft); font-size:14px;}
 
-/* Классический пазл */
+/* Пазл */
 #puzzle-container {
   width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4; 
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
@@ -115,7 +122,7 @@ body.hero #hearts{opacity:1;}
 .piece {
   background-image: url('assets/puzzle.jpg'); /* Если фото в корне, поменяйте на 'puzzle.jpg' */
   background-size: 300% 300%; cursor: pointer;
-  transition: transform 0.2s, border 0.2s; border: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.2s, border 0.2s; border: 1px solid rgba(255,255,255,0.2);
 }
 .piece:active { transform: scale(0.95); }
 .piece.selected { border: 3px solid var(--gold); transform: scale(0.95); z-index: 10; }
@@ -137,7 +144,7 @@ body.hero #hearts{opacity:1;}
 #ft.show{max-height:600px; opacity:1;}
 #ft p{font:italic 500 23px/1.35 var(--serif); margin-bottom:10px;}
 #ft strong{display:block; font:600 clamp(32px,9vw,44px)/1.1 var(--serif); color:var(--acc);}
-#secret-message {font-size: 19px !important; color: var(--soft) !important; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 15px; line-height: 1.4;}
+#secret-message {font-size: 19px !important; color: var(--soft) !important; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.3); border-radius: 15px; line-height: 1.4;}
 
 .bs{position:fixed; left:50%; top:45%; z-index:50; pointer-events:none; color:var(--gold); animation:bs 1.6s cubic-bezier(.2,.8,.4,1) forwards;}
 @keyframes bs{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(40deg); opacity:0;}}
@@ -279,7 +286,7 @@ const sy = ['🌹', '🥂', '💌', '❄️', '🚗', '✨'];
 let deck = [...sy, ...sy].sort(() => Math.random() - .5), op = [], lk = 0, fd = 0, mv = 0;
 deck.forEach(s => {const c = document.createElement('button');c.className = 'c';c.dataset.s = s;c.innerHTML = '<i class="b">♥</i><i class="f">' + s + '</i>';c.onclick = () => {if (lk || c.classList.contains('fl')) return;c.classList.add('fl');if (navigator.vibrate) navigator.vibrate(20);op.push(c);if (op.length < 2) return;$('#mv').textContent = 'Ходов: ' + (++mv);const [a, b] = op;if (a.dataset.s === b.dataset.s) {a.classList.add('dn');b.classList.add('dn');op = [];if (++fd === 6) setTimeout(() => {$('#gw').style.display = 'none';$('#k2').classList.add('show');burst();}, 800);} else {lk = 1;setTimeout(() => {a.classList.remove('fl');b.classList.remove('fl');op = [];lk = 0;}, 800);}};$('#grid').append(c);});
 
-// --- ПАЗЛ (ПОЛНОСТЬЮ ИСПРАВЛЕННЫЙ) ---
+// --- ПАЗЛ (ИСПРАВЛЕННЫЙ) ---
 let selectedPiece = null;
 
 function initPuzzle() {
@@ -298,7 +305,6 @@ function initPuzzle() {
     pieces.push(p);
   }
   
-  // Перемешиваем
   let shuffled = [...Array(9).keys()].sort(() => Math.random() - 0.5);
   if (shuffled.every((val, i) => val === i)) {
     shuffled = [...Array(9).keys()].sort(() => Math.random() - 0.5);
@@ -326,7 +332,6 @@ function handlePieceClick(p) {
       return;
     }
     
-    // Меняем местами
     const tempBg = selectedPiece.style.backgroundPosition;
     const tempIndex = selectedPiece.dataset.currentIndex;
     
@@ -400,10 +405,8 @@ let was = 0;$('#vid').onplay = () => { was = on; if (on) music(0); };$('#vid').o
 function checkGlobalTime() {
   const now = new Date();
   
-  // Время смены сайта (4 декабря 2026, 21:00)
   const testDate = new Date(2026, 11, 4, 21, 0, 0);
   
-  // Если время наступило - показываем секретный экран
   if (now >= testDate) {
     $$('.screen').forEach(e => e.classList.remove('on'));
     $('#secret').style.display = 'flex';
