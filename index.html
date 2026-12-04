@@ -89,7 +89,6 @@ body.hero #hearts{opacity:1;}
 .c.dn .f{background:color-mix(in srgb,var(--gold) 28%,#fff6ee);}
 .mv{margin-top:16px; color:var(--soft); font-size:14px;}
 
-/* Пазл - обновленный */
 #puzzle-container {width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;}
 .piece {background-image: url('assets/puzzle.jpg'); background-size: 300% 300%; cursor: pointer; transition: transform 0.2s; border: 1px solid rgba(255,255,255,0.1);}
 .piece:active {transform: scale(0.95);}
@@ -200,6 +199,23 @@ body::before{content:''; position:fixed; inset:-20%; z-index:0; pointer-events:n
   <div class="wrap"><h1><span class="L" style="--d:.6s">Ты дошла до конца.</span><em class="L" style="--d:2.6s">Теперь просто посмотри на меня.</em></h1></div>
 </section>
 
+<!-- СЕКРЕТНЫЙ ЭКРАН -->
+<section class="screen hs" id="secret" style="display: none; z-index: 100; background: var(--bg); color: var(--ink);">
+  <div class="wrap" style="animation: fi 2s ease both;">
+    <p style="font: italic 500 28px/1.4 var(--serif); color: var(--acc); margin-bottom: 20px;">
+      Зайка, спасибо тебе за все счастливые моменты в моей жизни.
+    </p>
+    <p style="font: 500 18px/1.6 var(--sans); margin-bottom: 20px;">
+      Просто представить сложно о том, как много нам еще предстоит вместе пройти. 
+      Ты красива как чистый бриллиант, ты мила как маленький котик. 
+      Я тебя всегда любил, люблю и буду любить тебя. Я тебя просто обожаю, моя ты любимка.
+    </p>
+    <p style="font: italic 500 22px var(--serif); color: var(--gold); margin-top: 30px;">
+      А теперь просто посмотри на меня в очередной раз своими милыми глазами, и мы продолжим вечер 🥰💖
+    </p>
+  </div>
+</section>
+
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const order = ['s0','s1','s2','s3','s4','s5'];
@@ -239,14 +255,12 @@ const sy = ['🌹', '🥂', '💌', '❄️', '🚗', '✨'];
 let deck = [...sy, ...sy].sort(() => Math.random() - .5), op = [], lk = 0, fd = 0, mv = 0;
 deck.forEach(s => {const c = document.createElement('button');c.className = 'c';c.dataset.s = s;c.innerHTML = '<i class="b">♥</i><i class="f">' + s + '</i>';c.onclick = () => {if (lk || c.classList.contains('fl')) return;c.classList.add('fl');if (navigator.vibrate) navigator.vibrate(20);op.push(c);if (op.length < 2) return;$('#mv').textContent = 'Ходов: ' + (++mv);const [a, b] = op;if (a.dataset.s === b.dataset.s) {a.classList.add('dn');b.classList.add('dn');op = [];if (++fd === 6) setTimeout(() => {$('#gw').style.display = 'none';$('#k2').classList.add('show');burst();}, 800);} else {lk = 1;setTimeout(() => {a.classList.remove('fl');b.classList.remove('fl');op = [];lk = 0;}, 800);}};$('#grid').append(c);});
 
-// --- НОВЫЙ ПАЗЛ (БЕЗ ПЕРЕТАСКИВАНИЯ, КЛИКЕР) ---
 function initPuzzle() {
   const container = $('#puzzle-container');
   container.innerHTML = '';
   const totalPieces = 9;
   let currentPieceIndex = 0;
 
-  // Создаем все 9 кусочков
   for (let i = 0; i < totalPieces; i++) {
     const p = document.createElement('div');
     p.className = 'piece';
@@ -254,21 +268,16 @@ function initPuzzle() {
     const col = i % 3;
     p.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
     p.dataset.correctIndex = i;
-    
-    // Изначально все кусочки "спрятаны" или перемешаны, но мы будем открывать их по клику
     p.style.opacity = '0'; 
     p.style.pointerEvents = 'none';
     
     p.onclick = () => {
       if (p.classList.contains('correct')) return;
-      
-      // Если кликнули на "правильный" кусочек (тот, который должен быть следующим)
       if (p.dataset.correctIndex == currentPieceIndex) {
         p.style.opacity = '1';
         p.classList.add('correct');
         currentPieceIndex++;
         
-        // Включаем следующий кусочек в случайном порядке (просто делаем все оставшиеся кликабельными)
         const allPieces = $$('.piece');
         allPieces.forEach(piece => {
           if (!piece.classList.contains('correct')) {
@@ -277,7 +286,6 @@ function initPuzzle() {
           }
         });
 
-        // Проверяем, собрали ли всё
         if (currentPieceIndex === totalPieces) {
           $('#puzzle-msg').style.display = 'block';
           $('#puzzle-next').style.display = 'inline-block';
@@ -288,13 +296,11 @@ function initPuzzle() {
     container.appendChild(p);
   }
   
-  // Перемешиваем визуально кусочки в контейнере
   const pieces = [...container.children];
   pieces.sort(() => Math.random() - 0.5).forEach(p => container.appendChild(p));
 }
 initPuzzle();
 
-// --- ЛОГИКА ВРЕМЕНИ И КОНВЕРТА ---
 function openEnv() {
   const e = $('#env');
   if (e.classList.contains('open')) return;
@@ -309,18 +315,9 @@ function openEnv() {
     f.classList.remove('lock');
 
     const now = new Date();
-    // ВНИМАНИЕ: ТЕСТОВОЕ ВРЕМЯ (для проверки). 
-    // Если сейчас больше этого времени - покажет признание.
-    // 4 декабря 2025 года, 15:00 (месяц 11 = декабрь)
-    const testDate = new Date(2025, 11, 4, 15, 0, 0);
-    
-    // РЕАЛЬНОЕ ВРЕМЯ (16 декабря 2025, 19:30)
-    const realDate = new Date(2025, 11, 16, 19, 30, 0);
-    
+    const testDate = new Date(2026, 11, 4, 15, 0, 0); 
     const secretMsg = $('#secret-message');
     
-    // Логика: если сейчас ДО тестового времени - показываем подсказку.
-    // Если ПОСЛЕ - показываем признание.
     if (now < testDate) {
         secretMsg.innerHTML = `У меня для тебя еще кое-что…<br>Когда мы с тобой будем в ресторане, открой сайт еще раз, и посмотри что будет 😊✨`;
     } else {
@@ -330,7 +327,6 @@ function openEnv() {
 }
 $('#env').onclick = openEnv;
 
-// --- МУЗЫКА ---
 let ac, mg, tm, on = 0, ci = 0;
 const C = [[110, 220, 261.63, 329.63, 440],[87.31, 174.61, 261.63, 349.23, 440],[130.81, 196, 261.63, 329.63, 392],[98, 196, 246.94, 293.66, 392]];
 function tone(f, t, d, v) {const o = ac.createOscillator(), g = ac.createGain();o.type = 'sine';o.frequency.value = f;g.gain.setValueAtTime(0, t);g.gain.linearRampToValueAtTime(v, t + .12);g.gain.exponentialRampToValueAtTime(.0001, t + d);o.connect(g);g.connect(mg);o.start(t);o.stop(t + d + .1);}
@@ -338,7 +334,34 @@ function bar() {const t = ac.currentTime + .05, c = C[ci++ % 4];tone(c[0], t, 4,
 function music(v) {on = v;$('#mus').classList.toggle('off', !v);if (v) {ac = ac || new (window.AudioContext || window.webkitAudioContext)();mg = mg || ac.createGain();mg.connect(ac.destination);if (ac.state === 'suspended') ac.resume();mg.gain.cancelScheduledValues(0);mg.gain.linearRampToValueAtTime(.6, ac.currentTime + 1.5);bar();tm = setInterval(bar, 4000);} else if (ac) {clearInterval(tm);mg.gain.linearRampToValueAtTime(0, ac.currentTime + 1);}}
 $('#mus').onclick = () => music(!on);
 let was = 0;$('#vid').onplay = () => { was = on; if (on) music(0); };$('#vid').onpause = $('#vid').onended = () => { if (was) { was = 0; music(1); } };
-go('s0');
+
+// --- ГЛОБАЛЬНАЯ ПРОВЕРКА ВРЕМЕНИ ---
+function checkGlobalTime() {
+  const now = new Date();
+  
+  // ВНИМАНИЕ: ТЕСТОВОЕ ВРЕМЯ (для проверки). 
+  // 4 декабря 2026 года, 15:00
+  const testDate = new Date(2026, 11, 4, 15, 0, 0);
+  
+  // РЕАЛЬНОЕ ВРЕМЯ (16 декабря 2026, 19:30)
+  const realDate = new Date(2026, 11, 16, 19, 30, 0);
+  
+  // Для теста сейчас стоит testDate. 
+  // Перед релизом поменяйте на realDate!
+  if (now >= testDate) {
+    $$('.screen').forEach(e => e.classList.remove('on'));
+    $('#secret').style.display = 'flex';
+    $('#secret').classList.add('on');
+    $('.top').style.display = 'none'; 
+    document.body.classList.add('hero'); 
+    return true; 
+  }
+  return false;
+}
+
+if (!checkGlobalTime()) {
+  go('s0');
+}
 </script>
 </body>
 </html>
