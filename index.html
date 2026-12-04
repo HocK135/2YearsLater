@@ -10,17 +10,29 @@
 <style>
 :root{
   --bg:#f8e8df; --bg2:#efcfc3; --ink:#3b1d22; --soft:#85575a; --acc:#b4535c; --gold:#c98f45;
-  --card:rgba(255,248,242,.9); --line:rgba(180,83,92,.25);
+  --card:rgba(255,248,242,.85); --line:rgba(180,83,92,.25);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
   --photo:url("photo.jpg");
 }
 *{box-sizing:border-box;margin:0; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%; overscroll-behavior:none; overflow:hidden;}
 
-/* Красивый и надежный нежный фон */
+/* НЕЖНЫЙ, ТЕПЛЫЙ, ПЕРЕЛИВАЮЩИЙСЯ РОЗОВО-КРАСНЫЙ ФОН */
 body{
-  background: linear-gradient(135deg, #f8e8df 0%, #efcfc3 50%, #e5c1b3 100%);
+  background: linear-gradient(135deg, #f9e1d9 0%, #efc2b8 35%, #e59a98 70%, #d47a81 100%);
+  background-size: 300% 300%;
+  animation: silkFlow 20s ease-in-out infinite alternate;
   color:var(--ink); font:400 16px/1.6 var(--sans); user-select:none;
+}
+@keyframes silkFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Легкая вуаль, чтобы текст читался идеально */
+body::after{
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 100%);
 }
 
 h1,h2,h3{font-family:var(--serif); font-weight:500; line-height:1.15;}
@@ -110,18 +122,27 @@ body.hero #hearts{opacity:1;}
 .piece.selected { border: 3px solid var(--gold); transform: scale(0.95); z-index: 10; }
 .piece.correct { border: 2px solid var(--gold); opacity: 0.8; pointer-events: none; }
 
-.env{position:relative; width:min(300px,78vw); height:196px; margin:50px auto 18px; cursor:pointer;}
+/* КОНВЕРТ (АНИМАЦИЯ) */
+.env{
+  position:relative; width:min(300px,78vw); height:196px; margin:50px auto 18px; cursor:pointer;
+  animation: floatEnv 4s ease-in-out infinite;
+}
+@keyframes floatEnv {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
 .env div{position:absolute;}
 .env .bk{inset:0; background:#d99e86; border-radius:8px; box-shadow:0 10px 20px rgba(0,0,0,.1);}
 .env .lt{left:7%; right:7%; top:5%; bottom:5%; background:#fff6ee; border-radius:5px; display:grid; place-items:center; color:#3b1d22; font:italic 500 25px/1.2 var(--serif); padding:10px; transition:transform 1.2s cubic-bezier(.3,.7,.2,1) .7s; z-index:1;}
 .env .fr{inset:0; background:#e8b49b; clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%); z-index:2; border-radius:8px;}
 .env .fp{left:0; right:0; top:0; height:54%; background:#cf8f78; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .9s ease; z-index:3;}
 .env .hs2{left:50%; top:44%; transform:translate(-50%,-50%); z-index:4; color:#f6dca8; font-size:22px; transition:opacity .4s;}
+.env.open { animation: none; }
 .env.open .fp{transform:rotateX(180deg); z-index:0;}
 .env.open .lt{transform:translateY(-128px);}
 .env.open .hs2{opacity:0;}
-.env:not(.open){animation:pu 2.6s ease-in-out infinite;}
-@keyframes pu{50%{transform:scale(1.035)}}
+
 #ft{max-height:0; overflow:hidden; opacity:0; transition:opacity 1.2s ease .9s, max-height 1.2s ease .9s;}
 #ft.show{max-height:600px; opacity:1;}
 #ft p{font:italic 500 23px/1.35 var(--serif); margin-bottom:10px;}
@@ -268,7 +289,7 @@ const sy = ['🌹', '🥂', '💌', '❄️', '🚗', '✨'];
 let deck = [...sy, ...sy].sort(() => Math.random() - .5), op = [], lk = 0, fd = 0, mv = 0;
 deck.forEach(s => {const c = document.createElement('button');c.className = 'c';c.dataset.s = s;c.innerHTML = '<i class="b">♥</i><i class="f">' + s + '</i>';c.onclick = () => {if (lk || c.classList.contains('fl')) return;c.classList.add('fl');if (navigator.vibrate) navigator.vibrate(20);op.push(c);if (op.length < 2) return;$('#mv').textContent = 'Ходов: ' + (++mv);const [a, b] = op;if (a.dataset.s === b.dataset.s) {a.classList.add('dn');b.classList.add('dn');op = [];if (++fd === 6) setTimeout(() => {$('#gw').style.display = 'none';$('#k2').classList.add('show');burst();}, 800);} else {lk = 1;setTimeout(() => {a.classList.remove('fl');b.classList.remove('fl');op = [];lk = 0;}, 800);}};$('#grid').append(c);});
 
-// --- ПАЗЛ (ПОЛНОСТЬЮ РАБОЧИЙ) ---
+// --- ПАЗЛ ---
 let selectedPiece = null;
 
 function initPuzzle() {
@@ -276,7 +297,6 @@ function initPuzzle() {
   container.innerHTML = '';
   let pieces = [];
   
-  // Создаем правильные позиции
   for (let i = 0; i < 9; i++) {
     const p = document.createElement('div');
     p.className = 'piece';
@@ -285,13 +305,11 @@ function initPuzzle() {
     pieces.push(p);
   }
   
-  // Перемешиваем
   let shuffled = [...Array(9).keys()].sort(() => Math.random() - 0.5);
   if (shuffled.every((val, i) => val === i)) {
     shuffled = [...Array(9).keys()].sort(() => Math.random() - 0.5);
   }
 
-  // Применяем перемешанные позиции к фону
   pieces.forEach((p, i) => {
     const bgIndex = shuffled[i];
     const bgRow = Math.floor(bgIndex / 3);
@@ -315,7 +333,6 @@ function handlePieceClick(p) {
       return;
     }
     
-    // Меняем местами
     const tempBg = selectedPiece.style.backgroundPosition;
     const tempIndex = selectedPiece.dataset.currentIndex;
     
@@ -365,7 +382,7 @@ function openEnv() {
     f.classList.remove('lock');
 
     const now = new Date();
-    const testDate = new Date(2026, 11, 4, 21, 0, 0); 
+    const testDate = new Date(2026, 11, 5, 20, 0, 0); 
     const secretMsg = $('#secret-message');
     
     if (now < testDate) {
@@ -377,19 +394,40 @@ function openEnv() {
 }
 $('#env').onclick = openEnv;
 
-let ac, mg, tm, on = 0, ci = 0;
-const C = [[110, 220, 261.63, 329.63, 440],[87.31, 174.61, 261.63, 349.23, 440],[130.81, 196, 261.63, 329.63, 392],[98, 196, 246.94, 293.66, 392]];
-function tone(f, t, d, v) {const o = ac.createOscillator(), g = ac.createGain();o.type = 'sine';o.frequency.value = f;g.gain.setValueAtTime(0, t);g.gain.linearRampToValueAtTime(v, t + .12);g.gain.exponentialRampToValueAtTime(.0001, t + d);o.connect(g);g.connect(mg);o.start(t);o.stop(t + d + .1);}
-function bar() {const t = ac.currentTime + .05, c = C[ci++ % 4];tone(c[0], t, 4, .09);c.slice(1).forEach((f, i) => tone(f, t + i * .5, 2.6, .05));tone(c[4] * 2, t + 2.2, 2, .02);}
-function music(v) {on = v;$('#mus').classList.toggle('off', !v);if (v) {ac = ac || new (window.AudioContext || window.webkitAudioContext)();mg = mg || ac.createGain();mg.connect(ac.destination);if (ac.state === 'suspended') ac.resume();mg.gain.cancelScheduledValues(0);mg.gain.linearRampToValueAtTime(.6, ac.currentTime + 1.5);bar();tm = setInterval(bar, 4000);} else if (ac) {clearInterval(tm);mg.gain.linearRampToValueAtTime(0, ac.currentTime + 1);}}
-$('#mus').onclick = () => music(!on);
-let was = 0;$('#vid').onplay = () => { was = on; if (on) music(0); };$('#vid').onpause = $('#vid').onended = () => { if (was) { was = 0; music(1); } };
+// --- МУЗЫКА (Shape Of My Heart - Sting) ---
+const audio = new Audio('assets/music.mp3'); 
+audio.loop = true;
+let isMusicPlaying = false;
 
-// --- ГЛОБАЛЬНАЯ ПРОВЕРКА ВРЕМЕНИ (4 декабря 2026, 21:00) ---
+function toggleMusic() {
+  if (isMusicPlaying) {
+    audio.pause();
+    $('#mus').classList.add('off');
+  } else {
+    audio.play().catch(e => console.log("Браузер заблокировал автозапуск, нужно нажать кнопку"));
+    $('#mus').classList.remove('off');
+  }
+  isMusicPlaying = !isMusicPlaying;
+}
+
+$('#mus').onclick = toggleMusic;
+
+let was = 0;
+$('#vid').onplay = () => { 
+  was = isMusicPlaying; 
+  if (isMusicPlaying) toggleMusic(); 
+};
+$('#vid').onpause = $('#vid').onended = () => { 
+  if (was) { 
+    was = 0; 
+    toggleMusic(); 
+  } 
+};
+
+// --- ПРОВЕРКА ВРЕМЕНИ (5 декабря 2026, 20:00) ---
 function checkGlobalTime() {
   const now = new Date();
-  
-  const testDate = new Date(2026, 11, 4, 21, 0, 0);
+  const testDate = new Date(2026, 11, 5, 20, 0, 0);
   
   if (now >= testDate) {
     $$('.screen').forEach(e => e.classList.remove('on'));
