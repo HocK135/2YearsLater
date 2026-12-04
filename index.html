@@ -16,7 +16,7 @@
   --bg:#f8e8df; --bg2:#efcfc3; --ink:#3b1d22; --soft:#85575a; --acc:#b4535c; --gold:#c98f45;
   --card:rgba(255,248,242,.85); --line:rgba(180,83,92,.25);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
-  --photo:url("assets/photo.jpg");
+  --photo:url("photo.jpg");
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]){
@@ -143,7 +143,7 @@ body.hero #hearts{opacity:1;}
 .frame video{display:block; width:100%; max-height:58vh; border-radius:15px; background:#2b171b;}
 .cap{margin-top:14px; font:italic 500 19px var(--serif); color:var(--soft);}
 
-/* Игра */
+/* Игра (Найди пары) */
 .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:340px; margin:0 auto;}
 .c{aspect-ratio:3/4; perspective:700px; border:0; background:none; cursor:pointer; padding:0; position:relative;}
 .c i{position:absolute; inset:0; border-radius:14px; backface-visibility:hidden; display:grid; place-items:center; transition:transform .5s ease;}
@@ -153,6 +153,19 @@ body.hero #hearts{opacity:1;}
 .c.fl .f{transform:rotateY(0);}
 .c.dn .f{background:color-mix(in srgb,var(--gold) 28%,#fff6ee);}
 .mv{margin-top:16px; color:var(--soft); font-size:14px;}
+
+/* Пазл */
+#puzzle-container {
+  width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 3/4;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: var(--line); border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.piece {
+  background-image: url('assets/puzzle.jpg'); /* Убедитесь, что фото называется puzzle.jpg */
+  background-size: 300% 300%; cursor: pointer;
+  transition: transform 0.2s;
+}
+.piece:active { transform: scale(0.95); }
 
 /* Конверт */
 .env{position:relative; width:min(300px,78vw); height:196px; margin:150px auto 18px; cursor:pointer;}
@@ -172,7 +185,7 @@ body.hero #hearts{opacity:1;}
 .env:not(.open){animation:pu 2.6s ease-in-out infinite;}
 @keyframes pu{50%{transform:scale(1.035)}}
 #ft{max-height:0; overflow:hidden; opacity:0; transition:opacity 1.2s ease .9s, max-height 1.2s ease .9s;}
-#ft.show{max-height:260px; opacity:1;}
+#ft.show{max-height:400px; opacity:1;} /* Увеличили высоту для секретного текста */
 #ft p{font:italic 500 23px/1.35 var(--serif); margin-bottom:10px;}
 #ft strong{display:block; font:600 clamp(32px,9vw,44px)/1.1 var(--serif); color:var(--acc);}
 
@@ -203,7 +216,7 @@ body::after{
 <body>
 <div id="hearts"></div>
 <div class="top">
-  <div class="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
   <button id="mus" class="off" aria-label="Музыка включить или выключить" title="Музыка">♪</button>
 </div>
 
@@ -250,14 +263,14 @@ body::after{
     <div class="eb">Станция 2</div>
     <h2>Архив воспоминаний</h2>
     <div class="frame">
-      <video id="vid" controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/video.mp4"></video>
+      <video id="vid" controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video>
     </div>
     <p class="cap">Два года — за пару минут</p>
     <button class="btn" onclick="go('s3')">Идём дальше</button>
   </div>
 </section>
 
-<!-- Станция 3 -->
+<!-- Станция 3 (Игра) -->
 <section class="screen" id="s3">
   <div class="wrap">
     <div id="gw">
@@ -271,15 +284,27 @@ body::after{
       <h2 style="margin-bottom:8px">Ты собрала второй ключ.</h2>
       <p style="color:var(--soft)">Ещё один фрагмент</p>
       <div class="chip" style="margin-top:14px">19:30</div><br>
-      <button class="btn" onclick="go('s4')">К финалу</button>
+      <button class="btn" onclick="go('s4')">К пазлу</button>
     </div>
   </div>
 </section>
 
-<!-- Станция 4 -->
+<!-- Станция 4 (Пазл) -->
 <section class="screen" id="s4">
   <div class="wrap">
-    <div class="eb">Станция 4. Финал</div>
+    <div class="eb">Станция 4. Собери нас</div>
+    <h2>Наша история</h2>
+    <p style="margin-bottom: 20px; color: var(--soft);">Нажимай на кусочки, чтобы поменять их местами.</p>
+    <div id="puzzle-container"></div>
+    <div id="puzzle-msg" style="margin-top: 20px; font: italic 500 22px var(--serif); color: var(--acc); display: none;">У тебя получилось! Ты собрала нас ❤️</div>
+    <button class="btn" id="puzzle-next" style="display: none;" onclick="go('s5')">К финалу</button>
+  </div>
+</section>
+
+<!-- Станция 5 (Финал и Конверт) -->
+<section class="screen" id="s5">
+  <div class="wrap">
+    <div class="eb">Станция 5. Финал</div>
     <h2>Три фрагмента</h2>
     <div>
       <span class="chip">16 декабря</span>
@@ -296,11 +321,12 @@ body::after{
     <div id="ft">
       <p>Это не просто дата. Это начало нашего вечера.</p>
       <strong>16 декабря, 19:30.</strong>
+      <p id="secret-message" style="margin-top: 20px; font-size: 18px; color: var(--soft);"></p>
     </div>
   </div>
 </section>
 
-<!-- Финал -->
+<!-- Экран Конец -->
 <section class="screen hs" id="end">
   <div class="hero-bg"></div>
   <div class="wrap">
@@ -313,7 +339,7 @@ body::after{
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const order = ['s0','s1','s2','s3','s4'];
+const order = ['s0','s1','s2','s3','s4','s5'];
 
 // Навигация
 function go(id) {
@@ -448,20 +474,122 @@ deck.forEach(s => {
   $('#grid').append(c);
 });
 
-// Конверт
+// Пазл (Станция 4)
+function initPuzzle() {
+  const container = $('#puzzle-container');
+  container.innerHTML = '';
+  let pieces = [];
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement('div');
+    p.className = 'piece';
+    // Вычисляем позицию фона для каждого кусочка (3x3)
+    const row = Math.floor(i / 3);
+    const col = i % 3;
+    p.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+    p.dataset.correctIndex = i;
+    pieces.push(p);
+  }
+  // Перемешиваем
+  pieces.sort(() => Math.random() - 0.5);
+  pieces.forEach((p, index) => {
+    p.dataset.currentIndex = index;
+    p.onclick = () => handlePieceClick(p);
+    container.appendChild(p);
+  });
+}
+
+let selectedPiece = null;
+function handlePieceClick(p) {
+  if (p.classList.contains('correct')) return;
+  
+  if (!selectedPiece) {
+    selectedPiece = p;
+    p.style.transform = 'scale(0.9)'; // Выделяем выбранный
+    p.style.border = '3px solid var(--gold)';
+  } else {
+    if (selectedPiece === p) {
+      // Отмена выбора
+      selectedPiece.style.transform = '';
+      selectedPiece.style.border = '';
+      selectedPiece = null;
+      return;
+    }
+    // Меняем местами
+    const tempBg = selectedPiece.style.backgroundPosition;
+    const tempIndex = selectedPiece.dataset.currentIndex;
+    
+    selectedPiece.style.backgroundPosition = p.style.backgroundPosition;
+    selectedPiece.dataset.currentIndex = p.dataset.currentIndex;
+    
+    p.style.backgroundPosition = tempBg;
+    p.dataset.currentIndex = tempIndex;
+    
+    selectedPiece.style.transform = '';
+    selectedPiece.style.border = '';
+    selectedPiece = null;
+    
+    checkPuzzle();
+  }
+}
+
+function checkPuzzle() {
+  const pieces = $$('.piece');
+  let isCorrect = true;
+  pieces.forEach((p, i) => {
+    if (p.dataset.currentIndex != i) {
+      isCorrect = false;
+    }
+  });
+  
+  if (isCorrect) {
+    pieces.forEach(p => p.classList.add('correct'));
+    $('#puzzle-msg').style.display = 'block';
+    $('#puzzle-next').style.display = 'inline-block';
+    burst();
+  }
+}
+
+initPuzzle();
+
+// Логика конверта и секретного сообщения
 function openEnv() {
   const e = $('#env');
   if (e.classList.contains('open')) return;
   e.classList.add('open');
   setTimeout(burst, 1200);
   $('#lt').innerHTML = 'Ресторан<br>«Мамука»';
+  
   setTimeout(() => {
     $('#ft').classList.add('show');
     const f = $('#f3');
     f.textContent = 'Ресторан «Мамука»';
     f.classList.remove('lock');
+
+    // Логика времени и сообщений
+    const now = new Date();
+    // Тестовое время: 4 декабря 2026 года, 15:00 (месяцы в JS с 0, поэтому 11 - это декабрь)
+    const testDate = new Date(2026, 11, 4, 15, 0, 0);
+    // Реальное время: 16 декабря 2026 года, 19:30
+    const realDate = new Date(2026, 11, 16, 19, 30, 0);
+    
+    const secretMsg = $('#secret-message');
+    
+    // Если сейчас ДО тестового времени (чтобы ты мог проверить)
+    if (now < testDate) {
+        secretMsg.innerHTML = `У меня для тебя еще кое-что…<br>Когда мы с тобой будем в ресторане, открой сайт еще раз, и посмотри что будет 😊✨`;
+        secretMsg.style.display = 'block';
+    } 
+    // Если время наступило (или прошло)
+    else if (now >= realDate || now >= testDate) {
+        // Обрати внимание: для теста сейчас сработает условие now >= testDate (так как сегодня 4 декабря)
+        // Для финального релиза нужно будет убрать проверку на testDate, оставив только now >= realDate
+        
+        secretMsg.innerHTML = `Зайка спасибо тебе за все счастливые моменты в моей жизни. Просто представить сложно о том, как много нам еще предстоит вместе пройти. Ты красива как чистый бриллиант, ты мила как маленький котик. Я тебя всегда любил, люблю и буду любить тебя. Я тебя просто обожаю, моя ты любимка. А теперь просто посмотри на меня в очередной раз своими милыми глазами, и мы продолжим вечер 🥰💖`;
+        secretMsg.style.display = 'block';
+    }
   }, 800);
 }
+
 $('#env').onclick = openEnv;
 $('#env').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') openEnv() };
 
