@@ -479,42 +479,56 @@ function initPuzzle() {
   const container = $('#puzzle-container');
   container.innerHTML = '';
   let pieces = [];
+  
+  // Создаем 9 кусочков
   for (let i = 0; i < 9; i++) {
     const p = document.createElement('div');
     p.className = 'piece';
-    // Вычисляем позицию фона для каждого кусочка (3x3)
     const row = Math.floor(i / 3);
     const col = i % 3;
     p.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
     p.dataset.correctIndex = i;
+    p.dataset.currentIndex = i; // Изначально индекс совпадает
+    p.onclick = () => handlePieceClick(p);
     pieces.push(p);
   }
-  // Перемешиваем
-  pieces.sort(() => Math.random() - 0.5);
-  pieces.forEach((p, index) => {
-    p.dataset.currentIndex = index;
-    p.onclick = () => handlePieceClick(p);
+  
+  // Перемешиваем (перемешиваем только отображение, но запоминаем правильные индексы)
+  const shuffledPositions = [...Array(9).keys()].sort(() => Math.random() - 0.5);
+  
+  pieces.forEach((p, i) => {
+    // Меняем визуальный фон
+    const bgRow = Math.floor(shuffledPositions[i] / 3);
+    const bgCol = shuffledPositions[i] % 3;
+    p.style.backgroundPosition = `${bgCol * 50}% ${bgRow * 50}%`;
+    // Запоминаем, какой кусочек сейчас на этом месте
+    p.dataset.currentIndex = shuffledPositions[i];
     container.appendChild(p);
   });
 }
 
 let selectedPiece = null;
+
 function handlePieceClick(p) {
   if (p.classList.contains('correct')) return;
   
   if (!selectedPiece) {
+    // Выбираем первый кусочек
     selectedPiece = p;
-    p.style.transform = 'scale(0.9)'; // Выделяем выбранный
+    p.style.transform = 'scale(0.9)';
     p.style.border = '3px solid var(--gold)';
+    p.style.zIndex = '10';
   } else {
     if (selectedPiece === p) {
       // Отмена выбора
       selectedPiece.style.transform = '';
       selectedPiece.style.border = '';
+      selectedPiece.style.zIndex = '';
       selectedPiece = null;
       return;
     }
-    // Меняем местами
+    
+    // Меняем местами визуал и индексы
     const tempBg = selectedPiece.style.backgroundPosition;
     const tempIndex = selectedPiece.dataset.currentIndex;
     
@@ -524,8 +538,10 @@ function handlePieceClick(p) {
     p.style.backgroundPosition = tempBg;
     p.dataset.currentIndex = tempIndex;
     
+    // Сбрасываем выделение
     selectedPiece.style.transform = '';
     selectedPiece.style.border = '';
+    selectedPiece.style.zIndex = '';
     selectedPiece = null;
     
     checkPuzzle();
@@ -535,14 +551,20 @@ function handlePieceClick(p) {
 function checkPuzzle() {
   const pieces = $$('.piece');
   let isCorrect = true;
-  pieces.forEach((p, i) => {
-    if (p.dataset.currentIndex != i) {
+  
+  pieces.forEach((p) => {
+    // Проверяем, совпадает ли текущий индекс с правильным
+    if (p.dataset.currentIndex != p.dataset.correctIndex) {
       isCorrect = false;
     }
   });
   
   if (isCorrect) {
-    pieces.forEach(p => p.classList.add('correct'));
+    // Если всё собрано
+    pieces.forEach(p => {
+      p.classList.add('correct');
+      p.style.border = '2px solid var(--gold)';
+    });
     $('#puzzle-msg').style.display = 'block';
     $('#puzzle-next').style.display = 'inline-block';
     burst();
