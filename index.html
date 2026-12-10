@@ -518,7 +518,7 @@ $('#vid').onpause = $('#vid').onended = () => {
 // --- ПРОВЕРКА ВРЕМЕНИ (5 декабря 2026, 20:00) ---
 function checkGlobalTime() {
   const now = new Date();
-  const testDate = new Date(2026, 11, 11, 1, 20, 0);
+  const testDate = new Date(2026, 11, 11, 1, 50, 0);
   
   if (now >= testDate) {
     $$('.screen').forEach(e => e.classList.remove('on'));
