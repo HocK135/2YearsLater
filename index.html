@@ -408,7 +408,7 @@ function openEnv() {
     f.classList.remove('lock');
 
     const now = new Date();
-    const testDate = new Date(2026, 11, 11, 2, 15, 0);
+    const testDate = new Date(2026, 11, 16, 19, 30, 0);
     const secretMsg = $('#secret-message');
     
     if (now < testDate) {
@@ -444,7 +444,7 @@ $('#vid').onpause = $('#vid').onended = () => { if (was) { was = 0; toggleMusic(
 
 function checkGlobalTime() {
   const now = new Date();
-  const testDate = new Date(2026, 11, 11, 2, 15, 0);
+  const testDate = new Date(2026, 11, 16, 19, 30, 0);
   
   if (now >= testDate) {
     $$('.screen').forEach(e => e.classList.remove('on'));
